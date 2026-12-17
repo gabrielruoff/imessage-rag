@@ -1,0 +1,15 @@
+.git
+.venv
+.idea
+.claude
+.env
+**/__pycache__
+**/node_modules
+frontend/dist
+*.db
+source_data*
+data
+bin
+tests
+eval
+docs

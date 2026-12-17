@@ -1,0 +1,15 @@
+# `docker compose up --build` -> http://localhost:8000
+# Run `make ingest` on the Mac first; this only serves the existing DBs.
+services:
+  web:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"   # private data: never publish beyond loopback
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      OLLAMA_HOST: host.docker.internal   # Ollama runs on the Mac
+    volumes:
+      - ./imessage_analysis.db:/app/imessage_analysis.db
+      - ./app.db:/app/app.db
