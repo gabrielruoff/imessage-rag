@@ -563,8 +563,20 @@ def _run_turn_core(messages, model, producer):
         head, rest = SYSTEM_PROMPT, messages
     final_messages = [{"role": "system", "content": head + "\n\n" + FINAL_TURN_NOTE}] + rest
     message = yield from producer.stream_once(final_messages, None, model, floor.sanitize)
+    # A thinking model can spend the whole final turn on hidden reasoning and emit
+    # no content; without this the user sees only the epilogue and a blank reply.
+    if not message.get("content"):
+        message["content"] = EMPTY_REPLY_NOTICE
+        # The web UI renders tokens, not done.reply.
+        yield {"type": "token", "text": EMPTY_REPLY_NOTICE}
     messages.append(message)
-    yield from _finish_turn(floor, message.get("content", ""))
+    yield from _finish_turn(floor, message["content"])
+
+
+EMPTY_REPLY_NOTICE = (
+    "The model returned no answer for this turn (it stalled after the lookups). "
+    "Please re-send the question, or rephrase it."
+)
 
 
 def run_turn(messages, show_model_header=True, model=None):
