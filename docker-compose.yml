@@ -1,5 +1,6 @@
 # `docker compose up --build` -> http://localhost:8000
 # Run `make ingest` on the Mac first; this only serves the existing DBs.
+# Use an Ollama CHAT_MODEL in .env. CHAT_MODEL=apple requires macOS.
 services:
   web:
     build: .
@@ -10,6 +11,10 @@ services:
         required: false
     environment:
       OLLAMA_HOST: host.docker.internal   # Ollama runs on the Mac
+      API_HOST: 0.0.0.0
+      API_PORT: "8000"
+      TARGET_DB: /data/imessage_analysis.db
+      APP_DB: /data/app.db
     volumes:
-      - ./imessage_analysis.db:/app/imessage_analysis.db
-      - ./app.db:/app/app.db
+      # Keep the databases and their SQLite sidecars on the same bind mount.
+      - ./:/data

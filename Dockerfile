@@ -13,6 +13,7 @@ RUN pip install --no-cache-dir -r requirements.txt -r requirements-api.txt
 COPY *.py ./
 COPY api/ api/
 COPY query_tools/ query_tools/
+COPY eval/ eval/
 COPY --from=web /web/dist frontend/dist
 ENV API_HOST=0.0.0.0 API_PORT=8000 PYTHONUNBUFFERED=1
 EXPOSE 8000

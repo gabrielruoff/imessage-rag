@@ -7,9 +7,13 @@
 **/node_modules
 frontend/dist
 *.db
+*.db-*
 source_data*
 data
 bin
 tests
-eval
+eval/*
+!eval/__init__.py
+!eval/evalkit/
+!eval/seed_gates/
 docs
